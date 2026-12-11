@@ -1,0 +1,49 @@
+spring:
+  config:
+    # spring-boot:run uses the backend folder as working directory; the .env file is in the project root
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    origins: ${CORS_ORIGINS:}
+  auth:
+    auth-token-ttl-seconds: ${AUTH_TOKEN_TTL_SECONDS:300}
+    access-token-ttl-seconds: ${ACCESS_TOKEN_TTL_SECONDS:900}
+    jwt-secret: ${JWT_SECRET:}
+  rate-limit:
+    max: ${RATE_LIMIT_MAX:3}
+    window-seconds: ${RATE_LIMIT_WINDOW_SECONDS:10}
+    block-seconds: ${RATE_LIMIT_BLOCK_SECONDS:60}
+
+logging:
+  pattern:
+    level: "%5p [trace=%X{traceId:-} tenant=%X{tenant:-}]"
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true

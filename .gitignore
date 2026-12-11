@@ -1,0 +1,10 @@
+.env
+*.pem
+*.key
+*.p12
+target/
+.idea/
+.vscode/
+node_modules/
+*.iml
+.DS_Store
