@@ -159,6 +159,11 @@
   font-size: 13px;
 }
 
+/* Reserves the table area on screens that are not implemented yet. */
+.table-placeholder {
+  min-height: 360px;
+}
+
 /* Pagination */
 .pagination {
   display: flex;
