@@ -1,4 +1,5 @@
 .env
+.env.tokens
 *.pem
 *.key
 *.p12
@@ -6,5 +7,9 @@ target/
 .idea/
 .vscode/
 node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
 *.iml
 .DS_Store
+_context
+*.zip

@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Tipografía */
+  --font-disp: 'Archivo', sans-serif; /* títulos, logo */
+  --font-body: 'IBM Plex Sans', sans-serif; /* texto general */
+  --font-mono: 'IBM Plex Mono', monospace; /* RUC, etiquetas, cifras */
+
+  /* Marca */
+  --brand: #0E3540;
+  --brand-deep: #0A2831;
+  --brand-line: #1D4A56;
+  --gold: #C9982F;
+  --gold-light: #D9A441;
+
+  /* Superficies y texto */
+  --surface: #F3F6F5;
+  --card: #FFFFFF;
+  --ink: #182A2E;
+  --muted: #64797D;
+  --line: #E2E9E7;
+
+  /* Texto sobre fondo oscuro (sidebar) */
+  --on-dark-1: #9FB8BC;
+  --on-dark-2: #7F9CA1;
+  --on-dark-3: #5E7F86;
+  --on-dark-4: #6E8B91;
+
+  /* Estados */
+  --ok: #0C7A5B;
+  --ok-bg: #E4F3EC;
+  --warn: #A8720E;
+  --warn-bg: #FAF1DC;
+  --danger: #B23A32;
+  --danger-bg: #F8E9E7;
+
+  /* Otros */
+  --scrollbar: #C6D2D0;
+
+  /* Colores de empresas de referencia */
+  --co-ferricosta: #B8432F;
+  --co-asescont: #1F3A68;
+  --co-plastimar: #0B6F89;
+  --co-plastimar-2: #0E8FB0;
+  --co-plastimar-3: #4FC3DB;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.f-disp { font-family: var(--font-disp); }
+.f-body { font-family: var(--font-body); }
+.f-mono { font-family: var(--font-mono); }
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 4px; }
