@@ -1,14 +1,21 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Home, LogOut, Menu as MenuIcon } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Home,
+  LogOut,
+  Menu as MenuIcon,
+  Lock,
+} from 'lucide-react';
 import { GrupoSantorunLogo } from '../BrandLogos';
 
 export interface NavItem {
-  /** Route target, for example {@code /configuration/establishments}. */
   to: string;
   label: string;
   icon: ReactNode;
+  disabled?: boolean;
 }
 
 interface AppShellProps {
@@ -68,20 +75,52 @@ export function AppShell({ appName, displayName, username, companyName, navItems
 
           <div className="sidebar-divider" />
 
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `sidebar-item ${isActive ? 'is-active' : ''}`}
-              title={item.label}
-              onClick={() => setMobileOpen(false)}
-            >
-              <span className="sidebar-item-left">
-                {item.icon}
-                {!collapsed && <span className="sidebar-item-label">{item.label}</span>}
-              </span>
-            </NavLink>
-          ))}
+
+          {navItems.map((item) =>
+                  item.disabled ? (
+                      <button
+                          key={item.to}
+                          type="button"
+                          className="sidebar-item is-disabled"
+                          disabled
+                          aria-label={`${item.label}: sin permiso de lectura`}
+                          title={`${item.label}: sin permiso de lectura`}
+                      >
+      <span className="sidebar-item-left">
+        {item.icon}
+
+        {!collapsed && (
+            <span className="sidebar-item-label">
+            {item.label}
+          </span>
+        )}
+      </span>
+
+                        {!collapsed && <Lock size={13} />}
+                      </button>
+                  ) : (
+                      <NavLink
+                          key={item.to}
+                          to={item.to}
+                          className={({ isActive }) =>
+                              `sidebar-item ${isActive ? 'is-active' : ''}`
+                          }
+                          title={item.label}
+                          onClick={() => setMobileOpen(false)}
+                      >
+      <span className="sidebar-item-left">
+        {item.icon}
+
+        {!collapsed && (
+            <span className="sidebar-item-label">
+            {item.label}
+          </span>
+        )}
+      </span>
+                      </NavLink>
+                  )
+          )}
+
         </nav>
 
         {!collapsed && (
