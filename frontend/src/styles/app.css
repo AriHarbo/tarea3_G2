@@ -304,11 +304,23 @@
   box-shadow: inset 3px 0 0 var(--gold);
 }
 
-.sidebar-item.is-disabled,
-.sidebar-item:disabled {
-  color: var(--on-dark-3);
+.sidebar-item.is-disabled {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.45;
   cursor: not-allowed;
-  opacity: 0.72;
+}
+
+.sidebar-item.is-disabled:hover {
+  background: transparent;
+}
+
+.sidebar-item.is-disabled:disabled {
+  cursor: not-allowed;
 }
 
 .sidebar-uncontracted {

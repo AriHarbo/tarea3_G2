@@ -1,42 +1,52 @@
+
 import { useEffect, useState } from 'react';
-import { fetchSession } from '../api/apiClient';
+import { fetchSession, ApiError } from '../api/apiClient';
 import type { SessionResponse } from '../api/types';
 
-/** Local fallback so the UI can be developed before the session endpoint exists. */
-const DEMO_SESSION: SessionResponse = {
-  user: { id: 'demo', username: 'desarrollo', displayName: 'Usuario de desarrollo' },
-  company: { id: 'demo', code: 'DEMO', name: 'Empresa de desarrollo' },
-  permissions: [],
-};
-
 interface SessionState {
-  session: SessionResponse;
+  session: SessionResponse | null;
   loading: boolean;
-  /** False when the backend returned a session (real permissions must be used). */
   isFallback: boolean;
+  error: string | null;
 }
 
-/** Loads the token session once. Until the backend exists it falls back to a demo identity. */
+/** Loads the authenticated session from the backend. */
 export function useSession(): SessionState {
   const [state, setState] = useState<SessionState>({
-    session: DEMO_SESSION,
+    session: null,
     loading: true,
-    isFallback: true,
+    isFallback: false,
+    error: null,
   });
 
   useEffect(() => {
     let active = true;
+
     fetchSession()
-      .then((session) => {
-        if (active) {
-          setState({ session, loading: false, isFallback: false });
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setState({ session: DEMO_SESSION, loading: false, isFallback: true });
-        }
-      });
+        .then((session) => {
+          if (active) {
+            setState({
+              session,
+              loading: false,
+              isFallback: false,
+              error: null,
+            });
+          }
+        })
+        .catch((error: unknown) => {
+          if (active) {
+            setState({
+              session: null,
+              loading: false,
+              isFallback: false,
+              error:
+                  error instanceof ApiError
+                      ? error.message
+                      : 'No se pudo conectar con el servidor.',
+            });
+          }
+        });
+
     return () => {
       active = false;
     };
