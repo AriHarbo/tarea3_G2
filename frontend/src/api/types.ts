@@ -1,4 +1,5 @@
-/** RFC 9457 problem detail returned by the backend for every failed request. */
+
+/** RFC 9457 problem detail returned by the backend. */
 export interface ApiProblem {
   type?: string;
   title?: string;
@@ -9,7 +10,7 @@ export interface ApiProblem {
   errors?: Record<string, string[]>;
 }
 
-/** Standard page envelope used by every listing endpoint. */
+/** Standard page envelope used by frontend components. */
 export interface PageResponse<T> {
   content: T[];
   page: number;
@@ -18,29 +19,35 @@ export interface PageResponse<T> {
   totalPages: number;
 }
 
+/** Page envelope returned by the implemented backend masters. */
+export interface BackendPageResponse<T> {
+  items: T[];
+  page: number;
+  size: number;
+  total: number;
+  totalPages: number;
+}
+
 export type SortDirection = 'ASC' | 'DESC';
 
-/** Query parameters shared by the listing endpoints. */
+export type RecordStatus = 'ACTIVE' | 'INACTIVE' | 'ALL';
+
+/** Query parameters shared by listing endpoints. */
 export interface PageQuery {
   page?: number;
   size?: number;
   sort?: string;
   direction?: SortDirection;
   search?: string;
+  status?: RecordStatus | 'MAINTENANCE';
+  establishmentId?: string;
   includeDeleted?: boolean;
 }
 
-/** Payload of the session endpoint: identity and permissions decoded from the token. */
+/** Authenticated session returned by the backend. */
 export interface SessionResponse {
-  user: {
-    id: string;
-    username: string;
-    displayName: string;
-  };
-  company: {
-    id: string;
-    code: string;
-    name: string;
-  };
+  user: string;
+  username: string;
+  modules: string[];
   permissions: string[];
 }
