@@ -2,16 +2,16 @@ package com.example.menu.sridocumentsequences;
 
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
+import com.example.menu.identity.domain.AuthenticatedUser;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -34,53 +34,51 @@ public class SriDocumentSequenceController {
 
     @GetMapping
     public Map<String, Object> list(
-            @RequestHeader("X-Company-Id") UUID companyId, // TODO (Persona 1): replace with token context
+            @AuthenticationPrincipal AuthenticatedUser user,
             @RequestParam(defaultValue = "") String search,
             @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(required = false) String direction,
             @RequestParam(defaultValue = "asc") String sortDir,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        return service.list(companyId, search, sortBy, sortDir, page, size);
+        String effectiveDir = (direction != null && !direction.isBlank()) ? direction : sortDir;
+        return service.list(user.companyId(), search, sortBy, effectiveDir, page, size);
     }
 
     @GetMapping("/{id}")
     public SriDocumentSequence getById(
-            @RequestHeader("X-Company-Id") UUID companyId, // TODO (Persona 1): replace with token context
+            @AuthenticationPrincipal AuthenticatedUser user,
             @PathVariable Long id
     ) {
-        return service.getById(companyId, id);
+        return service.getById(user.companyId(), id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public SriDocumentSequence create(
-            @RequestHeader("X-Company-Id") UUID companyId, // TODO (Persona 1): replace with token context
-            @RequestHeader(value = "X-Username", defaultValue = "system") String username,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @Valid @RequestBody SriDocumentSequenceRequest request
     ) {
-        return service.create(companyId, request, username);
+        return service.create(user.companyId(), request, user.username());
     }
 
     @PutMapping("/{id}")
     public SriDocumentSequence update(
-            @RequestHeader("X-Company-Id") UUID companyId, // TODO (Persona 1): replace with token context
-            @RequestHeader(value = "X-Username", defaultValue = "system") String username,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @PathVariable Long id,
             @Valid @RequestBody SriDocumentSequenceRequest request
     ) {
-        return service.update(companyId, id, request, username);
+        return service.update(user.companyId(), id, request, user.username());
     }
 
     @PatchMapping("/{id}/adjust")
     public SriDocumentSequence adjust(
-            @RequestHeader("X-Company-Id") UUID companyId, // TODO (Persona 1): replace with token context
-            @RequestHeader(value = "X-Username", defaultValue = "system") String username,
+            @AuthenticationPrincipal AuthenticatedUser user,
             @PathVariable Long id,
             @Valid @RequestBody AdjustSriSequenceRequest request
     ) {
-        // TODO (Persona 1): enforce configuration.sequences.adjust permission
-        return service.adjust(companyId, id, request, username);
+        return service.adjust(user.companyId(), id, request, user.username());
     }
 
     @GetMapping("/document-types")

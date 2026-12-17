@@ -20,13 +20,14 @@ public class DocumentSequenceService {
         this.repository = repository;
     }
 
-    public Map<String, Object> list(UUID companyId, String search, String sortBy, String sortDir, int page, int size) {
+    public Map<String, Object> list(UUID companyId, String search, String status, String sortBy, String sortDir, int page, int size) {
         int safePage = Math.max(page, 0);
         int safeSize = Math.min(Math.max(size, 1), 100);
         int offset = safePage * safeSize;
+        String safeStatus = status == null ? "ALL" : status.trim().toUpperCase();
 
-        List<DocumentSequence> items = repository.findAll(companyId, search, sortBy, sortDir, safeSize, offset);
-        long total = repository.count(companyId, search);
+        List<DocumentSequence> items = repository.findAll(companyId, search, safeStatus, sortBy, sortDir, safeSize, offset);
+        long total = repository.count(companyId, search, safeStatus);
 
         return Map.of(
                 "content", items,

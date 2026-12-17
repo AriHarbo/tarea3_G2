@@ -45,7 +45,7 @@ public class SriDocumentSequenceRepository {
         String sql = """
                 SELECT id, company_id, emission_point_id, sri_document_type_id, current_sequence,
                        created_at, created_by, updated_at, updated_by
-                FROM sri_document_sequences
+                FROM tenant_risoflin.sri_document_sequences
                 WHERE company_id = ?
                   AND deleted_at IS NULL
                   AND (? = '' OR CAST(current_sequence AS TEXT) ILIKE ? OR CAST(sri_document_type_id AS TEXT) ILIKE ?)
@@ -62,7 +62,7 @@ public class SriDocumentSequenceRepository {
     public long count(UUID companyId, String search) {
         String sql = """
                 SELECT COUNT(*)
-                FROM sri_document_sequences
+                FROM tenant_risoflin.sri_document_sequences
                 WHERE company_id = ?
                   AND deleted_at IS NULL
                   AND (? = '' OR CAST(current_sequence AS TEXT) ILIKE ? OR CAST(sri_document_type_id AS TEXT) ILIKE ?)
@@ -77,7 +77,7 @@ public class SriDocumentSequenceRepository {
         String sql = """
                 SELECT id, company_id, emission_point_id, sri_document_type_id, current_sequence,
                        created_at, created_by, updated_at, updated_by
-                FROM sri_document_sequences
+                FROM tenant_risoflin.sri_document_sequences
                 WHERE company_id = ? AND id = ? AND deleted_at IS NULL
                 """;
         return jdbc.query(sql, rowMapper, companyId, id).stream().findFirst();
@@ -86,7 +86,7 @@ public class SriDocumentSequenceRepository {
     public boolean existsDuplicate(UUID companyId, UUID emissionPointId, Long sriDocumentTypeId, Long excludeId) {
         String sql = """
                 SELECT COUNT(*) > 0
-                FROM sri_document_sequences
+                FROM tenant_risoflin.sri_document_sequences
                 WHERE company_id = ?
                   AND emission_point_id = ?
                   AND sri_document_type_id = ?
@@ -99,7 +99,7 @@ public class SriDocumentSequenceRepository {
 
     public Long insert(UUID companyId, SriDocumentSequenceRequest req, String username) {
         String sql = """
-                INSERT INTO sri_document_sequences
+                INSERT INTO tenant_risoflin.sri_document_sequences
                     (company_id, emission_point_id, sri_document_type_id, current_sequence, created_by)
                 VALUES (?, ?, ?, ?, ?)
                 RETURNING id
@@ -110,21 +110,20 @@ public class SriDocumentSequenceRepository {
 
     public int update(UUID companyId, Long id, SriDocumentSequenceRequest req, String username) {
         String sql = """
-                UPDATE sri_document_sequences
+                UPDATE tenant_risoflin.sri_document_sequences
                 SET emission_point_id = ?,
                     sri_document_type_id = ?,
-                    current_sequence = ?,
                     updated_at = now(),
                     updated_by = ?
                 WHERE company_id = ? AND id = ? AND deleted_at IS NULL
                 """;
         return jdbc.update(sql,
-                req.emissionPointId(), req.sriDocumentTypeId(), req.currentSequence(), username, companyId, id);
+                req.emissionPointId(), req.sriDocumentTypeId(), username, companyId, id);
     }
 
     public int adjustSequence(UUID companyId, Long id, Long newSequence, String username) {
         String sql = """
-                UPDATE sri_document_sequences
+                UPDATE tenant_risoflin.sri_document_sequences
                 SET current_sequence = ?,
                     updated_at = now(),
                     updated_by = ?
