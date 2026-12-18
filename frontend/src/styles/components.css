@@ -491,6 +491,11 @@
   color: #475569;
 }
 
+.master-status.maintenance {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .master-form {
   padding: 20px;
   border: 1px solid #e2e8f0;

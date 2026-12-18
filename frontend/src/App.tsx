@@ -9,6 +9,8 @@ import { PlaceholderPage } from './pages/PlaceholderPage';
 import { RequirePermission } from './components/RequirePermission.tsx';
 import { EstablishmentsPage } from './pages/EstablishmentsPage';
 import { EmissionPointsPage } from './pages/EmissionPointsPage';
+import { PosTerminalsPage } from './pages/PosTerminalsPage';
+import { WarehousesPage } from './pages/WarehousesPage';
 
 const NAV_ITEMS: (NavItem & { permission: string })[] = [
   {
@@ -140,10 +142,14 @@ export function App() {
               <Route
                 path="/configuration/pos-terminals"
                 element={
-                  <PlaceholderPage
-                      title="Puntos de venta"
-                      description="Terminales POS por empresa."
-                  />
+                  <RequirePermission
+                      permissions={session.permissions}
+                      required="configuration.pos_terminals.read"
+                  >
+                      <PosTerminalsPage
+                          permissions={session.permissions}
+                      />
+                  </RequirePermission>
                 }
             />
 
@@ -170,10 +176,14 @@ export function App() {
             <Route
                 path="/configuration/warehouses"
                 element={
-                  <PlaceholderPage
-                      title="Almacenes"
-                      description="Almacenes por empresa y establecimiento."
-                  />
+                  <RequirePermission
+                      permissions={session.permissions}
+                      required="configuration.warehouses.read"
+                  >
+                      <WarehousesPage
+                          permissions={session.permissions}
+                      />
+                  </RequirePermission>
                 }
             />
 
