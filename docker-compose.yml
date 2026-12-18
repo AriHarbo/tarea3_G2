@@ -6,6 +6,7 @@
 # builds from frontend/Dockerfile and serves the static app with Nginx.
 services:
   backend:
+    image: tarea3-g2-backend
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -15,6 +16,7 @@ services:
       - "8080:8080"
 
   frontend:
+    image: tarea3-g2-frontend
     build:
       context: ./frontend
     depends_on:
