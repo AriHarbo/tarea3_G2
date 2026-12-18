@@ -1,0 +1,23 @@
+# Tarea 3 - Grupo G2.
+# Single compose file with both services and the default project name.
+# The backend image builds from backend/Dockerfile: the context is the repository
+# root because the multi-module build needs the parent pom.xml, and it loads
+# backend/.env with the database connection and the token keys. The frontend image
+# builds from frontend/Dockerfile and serves the static app with Nginx.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
