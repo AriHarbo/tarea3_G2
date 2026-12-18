@@ -5,12 +5,13 @@ import { AppShell } from './components/layout/AppShell';
 import type { NavItem } from './components/layout/AppShell';
 import { useSession } from './hooks/useSession';
 import { HomePage } from './pages/HomePage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 import { RequirePermission } from './components/RequirePermission.tsx';
 import { EstablishmentsPage } from './pages/EstablishmentsPage';
 import { EmissionPointsPage } from './pages/EmissionPointsPage';
 import { PosTerminalsPage } from './pages/PosTerminalsPage';
 import { WarehousesPage } from './pages/WarehousesPage';
+import { SriSequencesPage } from './pages/SriSequencesPage';
+import { DocumentSequencesPage } from './pages/DocumentSequencesPage';
 
 const NAV_ITEMS: (NavItem & { permission: string })[] = [
   {
@@ -156,20 +157,28 @@ export function App() {
             <Route
                 path="/configuration/sri-sequences"
                 element={
-                  <PlaceholderPage
-                      title="Secuencias SRI"
-                      description="Secuencias de comprobantes electrónicos."
-                  />
+                    <RequirePermission
+                        permissions={session.permissions}
+                        required="configuration.sequences.read"
+                    >
+                        <SriSequencesPage
+                            permissions={session.permissions}
+                        />
+                    </RequirePermission>
                 }
             />
 
             <Route
                 path="/configuration/document-sequences"
                 element={
-                  <PlaceholderPage
-                      title="Secuencias de documentos"
-                      description="Secuencias por tipo de documento y período."
-                  />
+                    <RequirePermission
+                        permissions={session.permissions}
+                        required="configuration.sequences.read"
+                    >
+                        <DocumentSequencesPage
+                            permissions={session.permissions}
+                        />
+                    </RequirePermission>
                 }
             />
 

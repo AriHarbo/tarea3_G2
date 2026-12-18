@@ -136,6 +136,13 @@ public class SecurityConfig {
                                     path + "/*/adjust"
                             ).hasAuthority(permission + ".adjust");
 
+                            if (resource.equals("document-sequences")) {
+                                auth.requestMatchers(
+                                        HttpMethod.PATCH,
+                                        path + "/*/status"
+                                ).hasAuthority(permission + ".update");
+                            }
+
                         } else {
 
                             auth.requestMatchers(
